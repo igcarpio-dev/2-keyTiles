@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+backend/.venv/
+
+# Local secrets and environment
+.env
+.env.*
+
+# Freebuff chat data
+.freebuff/
+.cloud-attachments/
+
+# Vercel
+.vercel/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
