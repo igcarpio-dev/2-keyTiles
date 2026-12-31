@@ -104,7 +104,7 @@ python -m http.server 5173
 
 Then open `http://127.0.0.1:5173` in a browser (Chrome, Edge or Firefox).
 
-No build step is needed. The frontend expects the backend at `http://127.0.0.1:8000` (set in `API_BASE` at the top of `frontend/script.js`).
+No build step is needed. On `localhost` / `127.0.0.1` the frontend calls the backend at `http://127.0.0.1:8000`. On a hosted copy, set `window.API_BASE = 'https://your-backend-url'` before `script.js` loads.
 
 ## Using the app
 
@@ -114,3 +114,9 @@ No build step is needed. The frontend expects the backend at `http://127.0.0.1:8
 4. **Themes** — click **Themes** on the start screen, or the palette icon in the pause menu. Pick one of 10 templates (Midnight Classic, Cyber Neon, Lost in Heaven, Crimson Telemetry, Sakura Dusk, Retro Terminal, Oceanic Synth, Golden Hour, Matcha Minimal, Monochrome Flash). The colours, glow and font change at once, and the choice is saved in the browser. **Custom photo:** click **Upload Photo** and pick a PNG, JPG or WEBP image. It is shown behind the lanes and always fits the whole game area: the full image stays visible, and a soft blurred copy fills the sides. Use the **Dim** and **Blur** sliders to keep the tiles readable. **Clear Photo** removes it. The photo, dim, blur and theme are saved in browser storage and restored on reload. If the photo is too large, the app makes a smaller JPEG copy; if it still does not fit, the photo is used for the current session only and the other settings are still saved.
 
 Settings bar: **Scroll Speed** changes how fast tiles approach the hit line. **Audio Offset** shifts the chart against the audio (ms) for calibration.
+
+## Deployment
+
+- GitHub: `https://github.com/igcarpio-dev/2-keyTiles`
+- Vercel serves the static frontend from `frontend/` (see `vercel.json`). Demo Track, local MP3/WAV upload, themes, custom photo and best scores work fully there.
+- Link analysis needs the FastAPI backend. It uses yt-dlp, librosa and ffmpeg, so it is too heavy for a Vercel function and needs a separate server host (for example Render or Railway). Set `window.API_BASE` to that server URL to enable link analysis on the Vercel site.

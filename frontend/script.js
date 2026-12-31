@@ -4,7 +4,10 @@
    2-Key Tiles — frontend engine
    ========================================================================== */
 
-const API_BASE = 'http://127.0.0.1:8000';
+// Backend URL. Local servers run on port 8000. On a hosted copy, set
+// window.API_BASE before script.js loads to point at the backend.
+const API_BASE = (typeof window.API_BASE === 'string' ? window.API_BASE : '').replace(/\/+$/, '') ||
+  ((location.hostname === '127.0.0.1' || location.hostname === 'localhost') ? 'http://127.0.0.1:8000' : '');
 
 const PERFECT_WINDOW = 0.055;   // ±55 ms
 const GOOD_WINDOW = 0.110;      // ±110 ms
@@ -2195,6 +2198,9 @@ async function handleGenerate(e) {
 
   try {
     stopBufferAudio();
+    if (!API_BASE) {
+      throw new Error('Link analysis needs the backend server. Demo Track, local MP3/WAV files and themes work without it.');
+    }
     let res;
     try {
       res = await fetch(API_BASE + '/api/analyze', {
